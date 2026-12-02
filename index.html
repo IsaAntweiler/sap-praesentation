@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAP – Die Software hinter der Weltwirtschaft</title>
+<meta name="description" content="Interaktive Unternehmensanalyse der SAP SE: Gründung, Geschichte, Marketing-Mix, Strategie, Organisation, Zahlen und Urteil – mit Präsentationsmodus. Studentisches Projekt, keine offizielle Seite der SAP SE.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07192E">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://isaantweiler.github.io/sap-praesentation/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SAP-Analyse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="SAP – Die Software hinter der Weltwirtschaft">
+<meta property="og:description" content="Interaktive Unternehmensanalyse der SAP SE – Hochschulprojekt mit Präsentationsmodus. Gestaltung mit KI erstellt.">
+<meta property="og:url" content="https://isaantweiler.github.io/sap-praesentation/">
+<meta property="og:image" content="https://isaantweiler.github.io/sap-praesentation/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="explore">
+<a href="#explore" class="btn" style="position:absolute;left:-9999px;top:8px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Zum Inhalt springen</a>
+<header class="topbar">
+  <svg class="logo" height="26" viewBox="0 0 92 45" aria-hidden="true"><path d="M0 0h92L47 45H0Z" fill="#0070F2"/><text x="7" y="32" font-family="Inter,Arial" font-weight="800" font-size="27" fill="#fff">SAP</text></svg>
+  <span class="ttl">Die Software hinter der Weltwirtschaft</span>
+  <nav aria-label="Kapitel"></nav>
+  <button class="btn" data-act="start" title="Präsentation starten (Taste P)">Präsentieren <kbd>P</kbd></button>
+</header>
+<main id="explore"></main>
+<footer class="site"><div class="inner">
+  <span>Unternehmensanalyse SAP SE · Hochschulprojekt · Stand 02.12.2026 · keine offizielle Seite der SAP SE</span>
+  <span class="ki-foot">✦ KI-Hinweis: Gestaltung, Animationen, Intro-Video und Programmierung mit KI erstellt (Claude, Anthropic). Recherche und Inhalte: Projektgruppe.</span>
+  <span>Kennzeichnung: <span class="tag f">Fakt</span> <span class="tag u">Unternehmensangabe</span> <span class="tag i">Eigene Einschätzung</span> <span class="tag m">Modell</span></span>
+  <span>Tasten: P Präsentation · → weiter · ← zurück · O Übersicht · F Vollbild · Q QR-Code · Esc beenden</span>
+</div></footer>
+
+<div id="pres" role="dialog" aria-label="Präsentationsmodus" aria-modal="true">
+  <div class="stage"></div>
+  <div class="hud"><i></i></div>
+  <div class="meta"></div>
+  <div class="ctrl">
+    <button data-c="prev" aria-label="Zurück">←</button><button data-c="next" aria-label="Weiter">→</button>
+    <button data-c="ov">Übersicht <kbd>O</kbd></button><button data-c="fs">Vollbild <kbd>F</kbd></button><button data-c="qr">QR <kbd>Q</kbd></button><button data-c="x">Beenden <kbd>Esc</kbd></button>
+  </div>
+</div>
+<div id="overview" role="dialog" aria-label="Folienübersicht"></div>
+<div id="intro" aria-label="Intro-Video">
+  <video playsinline preload="none" poster="media/intro-poster.jpg"><source src="media/intro-1080.mp4" type="video/mp4"></video>
+  <button class="skip" type="button">Intro überspringen <kbd>Esc</kbd></button>
+</div>
+
+
+<script src="content.js"></script>
+<script src="welt.js"></script>
+<script src="app.js"></script>
+<script>
+  // Offline-Modus: nach dem ersten Besuch läuft die Präsentation auch ohne WLAN (z. B. im Hörsaal)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>

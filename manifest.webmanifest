@@ -1,0 +1,17 @@
+{
+  "name": "SAP – Die Software hinter der Weltwirtschaft",
+  "short_name": "SAP-Analyse",
+  "description": "Interaktive Unternehmensanalyse der SAP SE mit Präsentationsmodus (Hochschulprojekt).",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#07192E",
+  "theme_color": "#07192E",
+  "icons": [
+    { "src": "media/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "media/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "media/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
