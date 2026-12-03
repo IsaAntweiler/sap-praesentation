@@ -103,16 +103,16 @@ window.SAP_CONTENT = {
         { l: "P", name: "Place", kern: "Direkt, über Partner, in der Cloud", pts: [
           "**Direktvertrieb:** eigene Vertriebsorganisation für Großkunden sowie digitale Self-Service-Kanäle (Testversionen/Demos im SAP Store)",
           "**Indirekter Vertrieb (SAP PartnerEdge):** globales Partner-Ökosystem für Beratung, Implementierung und Support (Fokus auf den Mittelstand)",
-          "**Cloud-Infrastruktur:** Betrieb über Public- und Private-Cloud-Umgebungen (69 Länder, 34 Sprachen) in Kooperation mit den Hyperscalern Microsoft Azure, AWS und Google Cloud"] },
+          "**Cloud-Infrastruktur:** Betrieb über Public- und Private-Cloud-Umgebungen in Kooperation mit den Hyperscalern Microsoft Azure, AWS und Google Cloud"] },
         { l: "P", name: "Promotion", kern: "Vertrauen statt Werbespot", pts: [
           "**Eigene Leitmessen & Fachforen:** SAP Sapphire (Kunden-/Partnerkonferenz), SAP TechEd & SAP Connect (Entwickler-/Innovationsforen) sowie digitale Webinare",
           "**Analysten-PR & Gütesiegel:** Positionierung als „Leader“ in unabhängigen Marktanalysen (Gartner Magic Quadrant & The Forrester Wave) [Q42][Q44]",
           "**Referenzmarketing:** Praxisberichte namhafter Kunden mit messbaren Projektergebnissen (z. B. Bosch, PwC, KAESER Kompressoren, AstraZeneca)",
-          "**Globales Sportsponsoring:** Spitzensport-Partnerschaften für Markenbekanntheit und Technologietransfer (z. B. Mercedes-AMG PETRONAS F1, FC Bayern, TSG Hoffenheim, VfB Stuttgart, NHL, Team Liquid) [Q43]"] },
+          "**Globales Sportsponsoring:** Spitzensport-Partnerschaften für Markenbekanntheit und Technologietransfer (z. B. TSG Hoffenheim, VfB Stuttgart, NHL, Team Liquid) [Q43]"] },
       ],
       src: ["Q40", "Q41", "Q42", "Q43", "Q44"], tags: ["M"],
       notes: { kern: "SAP verkauft keine Produkte an Konsumenten, sondern Plattform, Abo, Partnernetz und Vertrauen an Entscheider.",
-        erklaerung: "Mit → nacheinander Product, Price, Place, Promotion aufrufen; die Karten sind auch anklickbar.", fakten: "Cloud in 69 Ländern und 34 Sprachen; Leader bei Gartner und Forrester; Sponsoring u. a. Mercedes-AMG F1, FC Bayern.", uebergang: "Wo steht SAP strategisch?" } },
+        erklaerung: "Mit → nacheinander Product, Price, Place, Promotion aufrufen; die Karten sind auch anklickbar.", fakten: "Leader bei Gartner und Forrester; Sponsoring u. a. TSG Hoffenheim, VfB Stuttgart, NHL, Team Liquid.", uebergang: "Wo steht SAP strategisch?" } },
 
     // ===================== 04 STRATEGIE =====================
     { id: "k4", chap: "strategie", type: "chapter", theme: "deep", num: "04", short: "Strategische Positionierung",
