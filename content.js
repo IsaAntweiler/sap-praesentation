@@ -196,12 +196,12 @@ window.SAP_CONTENT = {
       hq: [8.64, 49.29],
       hubs: [[22, 8, "#1B90FF", 0], [-92, 36, "#24B6C9", 1], [112, 22, "#E8A33D", 2]],
       regions: [
-        { k: "EMEA", col: "#1B90FF", rev: "47 %", sub: "13,85 Mrd. € · Europa, Naher Osten, Afrika", fte: "45,8 %" },
-        { k: "Americas", col: "#24B6C9", rev: "39 %", sub: "11,63 Mrd. € · Nord- und Südamerika", fte: "25 %" },
-        { k: "APJ", col: "#E8A33D", rev: "14 %", sub: "4,22 Mrd. € · Asien-Pazifik, Japan", fte: "29,2 %" } ],
-      note: "Umsatz: erste neun Monate 2026, Non-IFRS, tatsächliche Währungen; Personal: FTE zum 30.09.2026 – beides laut Quartalsmitteilung Q3 2026 [@q326_k]. Punkte markieren Regionen, keine einzelnen Standorte. Kartendaten: Natural Earth (gemeinfrei).",
+        { k: "EMEA", col: "#1B90FF", rev: "47 %", sub: "13,85 Mrd. € · Europa, Naher Osten, Afrika", fte: "ca. 46 %" },
+        { k: "Americas", col: "#24B6C9", rev: "39 %", sub: "11,63 Mrd. € · Nord- und Südamerika", fte: "ca. 25 %" },
+        { k: "APJ", col: "#E8A33D", rev: "14 %", sub: "4,22 Mrd. € · Asien-Pazifik, Japan", fte: "ca. 29 %" } ],
+      note: "Umsatz: erste neun Monate 2026, Non-IFRS, tatsächliche Währungen; Personal: FTE zum 30.09.2026, auf ganze Prozent gerundet – beides laut Quartalsmitteilung Q3 2026 [@q326_k]. Punkte markieren Regionen, keine einzelnen Standorte. Kartendaten: Natural Earth (gemeinfrei).",
       src: ["fs_k", "q326_k"], tags: ["U"],
-      notes: { kern: "Fast die Hälfte des Umsatzes kommt aus EMEA – SAP ist global, aber europäisch verankert.", erklaerung: "APJ: 14 % des Umsatzes, aber 29,2 % der Beschäftigten – dort sitzen große Entwicklungszentren.", fakten: "9M/2026: EMEA 13,85 / Americas 11,63 / APJ 4,22 Mrd. €.", visual: "Regionen leuchten nacheinander auf, Linien führen zum Hauptsitz Walldorf.", uebergang: "Wie sichert SAP seine Zukunft? Innovation und Forschung." } },
+      notes: { kern: "Fast die Hälfte des Umsatzes kommt aus EMEA – SAP ist global, aber europäisch verankert.", erklaerung: "APJ: 14 % des Umsatzes, aber ca. 29 % der Beschäftigten – dort sitzen große Entwicklungszentren.", fakten: "9M/2026: EMEA 13,85 / Americas 11,63 / APJ 4,22 Mrd. €.", visual: "Regionen leuchten nacheinander auf, Linien führen zum Hauptsitz Walldorf.", uebergang: "Wie sichert SAP seine Zukunft? Innovation und Forschung." } },
     { id: "inno", chap: "zahlen", type: "innovation", theme: "white",
       eyebrow: "Innovation & Forschung", title: "Innovation & Forschung.",
       tiles: [

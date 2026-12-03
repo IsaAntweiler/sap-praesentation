@@ -1,6 +1,6 @@
 // Service Worker: hält die Präsentation offline verfügbar (Hörsaal ohne WLAN).
 // Seite und Skripte: erst Netz (immer aktuell), sonst Zwischenspeicher. Schrift, Bilder, Video: aus dem Zwischenspeicher.
-const V = "sap-5916514fab";
+const V = "sap-418a14dd6c";
 const CORE = ["./", "index.html", "styles.css", "content.js", "welt.js", "app.js", "fonts/Inter.ttf", "manifest.webmanifest",
   "img/gruender-schild.jpg", "img/titel-hintergrund.png", "img/weltkarte-regionen.png", "media/intro-poster.jpg", "media/qr.svg", "media/icon.svg"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
