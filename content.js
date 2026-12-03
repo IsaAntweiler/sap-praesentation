@@ -156,10 +156,10 @@ window.SAP_CONTENT = {
         { h: "Geschäftsregionen und Bereiche", sub: "EMEA (Europa, Naher Osten, Afrika) · Americas (Nord- und Südamerika) · APJ (Asien-Pazifik und Japan)", desc: "Ermöglicht die Anpassung an regionale Marktbedingungen, gesetzliche Vorgaben und wirtschaftliche Entwicklungen – zentrale Koordination durch den Vorstand.", rel: "führt" },
       ],
       side: [
-        { k: "Rechtsform", v: "**SE = Societas Europaea**, europäische Aktiengesellschaft mit Hauptsitz in Walldorf (Baden-Württemberg)." },
+        { k: "Rechtsform", v: "**SE = Societas Europaea**, europäische Aktiengesellschaft mit Hauptsitz in Walldorf (Baden-Württemberg) [@company]." },
         { k: "Duales System", v: "Vorstand und Aufsichtsrat übernehmen getrennte Leitungs- und Kontrollfunktionen [@gov]." },
       ],
-      src: ["lead", "q326_o", "gov", "ezu", "sup"], tags: ["F"],
+      src: ["lead", "company", "q326_o", "gov", "ezu", "sup"], tags: ["F"],
       notes: { kern: "Das duale System trennt Leitung (Vorstand) und Kontrolle (Aufsichtsrat).", erklaerung: "Von oben nach unten aufbauen: Hauptversammlung wählt, Aufsichtsrat berät und überwacht, Vorstand führt die Regionen.", fakten: "Aufsichtsrat 18 Mitglieder (9/9), Vorsitz Pekka Ala-Pietilä; Vorstand 6 Mitglieder, CEO Christian Klein.", uebergang: "Und wer arbeitet bei SAP?" } },
     { id: "people", chap: "organisation", type: "bigstat", theme: "dark",
       eyebrow: "Personal · Stand September 2026", title: "Mehr Beschäftigte – trotz Restrukturierung.",
