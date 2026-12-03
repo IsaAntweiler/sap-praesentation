@@ -3,12 +3,42 @@
 (function () {
   "use strict";
   const C = window.SAP_CONTENT;
-  const S = Object.fromEntries(C.sources.map((s, i) => [s.id, { ...s, n: i + 1 }]));
+  // Quellen nach APA 7 (TH Köln, Fakultät 04): Kurzbeleg „Autor (Jahr)“. Gleiches Autor-Jahr-Paar → a, b, c …
+  // nach Titel, bei gleichem Titel nach Abrufdatum. Ohne Datum: „o.D.“ bzw. „o.D.-a“.
+  const dkey = (d) => String(d || "").split(".").reverse().join("");
+  const S = (() => {
+    const out = {}, groups = {};
+    C.sources.forEach((s) => (groups[s.author + "|" + s.year] ||= []).push(s));
+    Object.values(groups).forEach((g) => {
+      g.sort((a, b) => a.title.localeCompare(b.title, "de") || dkey(a.accessed).localeCompare(dkey(b.accessed)));
+      g.forEach((s, i) => {
+        const l = g.length > 1 ? String.fromCharCode(97 + i) : "";
+        out[s.id] = { ...s, yr: s.year === "o.D." ? (l ? `o.D.-${l}` : "o.D.") : s.year + l };
+      });
+    });
+    return out;
+  })();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  // Textauszeichnung: **fett**, [Q1] → Quellenverweis
-  const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(Q\d+)\]/g, (m, id) =>
-    S[id] ? `<a class="ref" href="#src-${id}" title="${esc(S[id].author)}: ${esc(S[id].title)}">${S[id].n}</a>` : m);
+  // Belege: „id“ oder „id@S. 5“ (Folienliste), im Text [@id] / [@id, S. 5] / [@a; @b] → (SAP, 2026a, S. 5), {@id} → SAP (2026a)
+  const parseRef = (r) => { const [id, page] = String(r).trim().replace(/^@/, "").split(/@|,\s*(?=S\.)/); return { s: S[id.trim()], page: page && page.trim() }; };
+  const ordY = (q) => (q.year === "o.D." ? "0000" : q.year);
+  const byApa = (a, b) => a.author.localeCompare(b.author, "de") || ordY(a).localeCompare(ordY(b)) || a.yr.localeCompare(b.yr);
+  const cite = (refs, narrative) => {
+    const parts = [];
+    [...refs].sort((x, y) => byApa(x.s, y.s)).forEach((r) => {
+      const last = parts[parts.length - 1];
+      if (last && last.author === r.s.author && !last.page && !r.page) last.yrs.push(r.s.yr);
+      else parts.push({ author: r.s.author, yrs: [r.s.yr], page: r.page });
+    });
+    const one = (p, sep) => `${esc(p.author)}${sep}${p.yrs.join(", ")}${p.page ? ", " + esc(p.page) : ""}`;
+    return narrative ? parts.map((p) => one(p, " (") + ")").join("; ") : "(" + parts.map((p) => one(p, ", ")).join("; ") + ")";
+  };
+  const refsOf = (x) => x.split(";").map(parseRef).filter((r) => r.s);
+  // Textauszeichnung: **fett**, Belege wie oben
+  const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\s?\[(@[^\]]+)\]/g, (m, x) => { const r = refsOf(x); return r.length ? ` <span class="cite">${cite(r)}</span>` : m; })
+    .replace(/\{(@[^}]+)\}/g, (m, x) => { const r = refsOf(x); return r.length ? cite(r, true) : m; });
   const de = (v, d = 0) => Number(v).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
   const step = (n) => (n ? ` data-step="${n}"` : "");
   const ICON = {
@@ -20,7 +50,11 @@
   };
   const icon = (k, s = 28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ""}</svg>`;
   const LOGO = (h = 44) => `<svg class="logo" height="${h}" width="${Math.round(h*92/45)}" viewBox="0 0 92 45" role="img" aria-label="SAP"><defs><linearGradient id="lg${h}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00B8F1"/><stop offset=".22" stop-color="#06A5E5"/><stop offset=".8" stop-color="#1870C5"/><stop offset="1" stop-color="#1D61BC"/></linearGradient></defs><path d="M0 0h92L47 45H0Z" fill="url(#lg${h})"/><text x="7" y="32" font-family="Inter,Arial" font-weight="800" font-size="27" fill="#fff" letter-spacing="-.5">SAP</text></svg>`;
-  const srcLine = (ids) => (ids && ids.length ? `<div class="src">Quellen: ${ids.map((id) => (S[id] ? `<a href="#src-${id}">[${S[id].n}] ${esc(S[id].short || S[id].author)}</a>` : id)).join(" · ")}</div>` : "");
+  // Kurzbelege unten auf der Folie, wie „Quelle: …“ unter Abbildungen im Merkblatt: „Quellen: SAP (2026a, S. 25); SAP (2026b).“
+  const srcLine = (ids) => {
+    const r = (ids || []).map(parseRef).filter((x) => x.s);
+    return r.length ? `<div class="src">${r.length > 1 ? "Quellen" : "Quelle"}: ${cite(r, true)}.</div>` : "";
+  };
   const head = (s) => `<div class="sl-head">${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ""}<h2 class="h-slide">${rich(s.title)}</h2>${s.lead ? `<p class="lead">${rich(s.lead)}</p>` : ""}</div>`;
   const foot = (s) => `<div class="sl-foot">${srcLine(s.src)}</div>`;
   const deep = (s) => (s.deep ? `<details class="deep-dive"><summary>${esc(s.deep.title || "Vertiefung")}</summary><div>${s.deep.html || (s.deep.pts ? `<ul class="pts">${s.deep.pts.map((p) => `<li>${rich(p)}</li>`).join("")}</ul>` : "")}</div></details>` : "");
@@ -273,9 +307,10 @@
   });
 
   R.sources = (s) => {
-    const groups = [...new Set(C.sources.map((q) => q.group))];
+    // Ein Verzeichnis, alphabetisch nach Autor; „o.D.“ vor datierten Quellen, dann Jahr und Buchstabe (APA 7).
+    const list = Object.values(S).sort(byApa);
     return {
-      html: `${head(s)}<div class="srcs">${groups.map((g) => `<h4>${esc(g)}</h4>${C.sources.filter((q) => q.group === g).map((q) => `<div class="s" id="src-${q.id}"><span class="id">[${S[q.id].n}]</span><b>${esc(q.author)}</b> (${esc(q.date || "o. J.")}): ${esc(q.title)}. ${q.url ? `<a class="u" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.url.replace(/^https?:\/\//, ""))}</a>` : ""} ${q.accessed ? `Abgerufen am ${esc(q.accessed)}.` : ""} ${q.chapters ? `<i>Kap. ${esc(q.chapters)}</i>` : ""}${q.status ? ` · ${esc(q.status)}` : ""}</div>`).join("")}`).join("")}</div>${foot(s)}`, steps: 0,
+      html: `${head(s)}<div class="srcs">${list.map((q) => `<p class="s" id="src-${q.id}">${esc(q.author)} (${q.yr}). ${q.kind === "news" ? esc(q.title) : `<i>${esc(q.title)}</i>`}. Abgerufen am ${esc(q.accessed)} von <a class="u" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.url)}</a>.</p>`).join("")}</div>${foot(s)}`, steps: 0,
     };
   };
 

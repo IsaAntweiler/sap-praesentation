@@ -236,7 +236,9 @@ table.cmp tr.sap td { background: rgba(0, 112, 242, .08); }
 
 /* Quellen */
 .srcs { columns: 2 520px; column-gap: 48px; }
-.srcs .s { break-inside: avoid; margin-bottom: 18px; font-size: 16px; line-height: 1.5; color: var(--mute); }
+.srcs .s { break-inside: avoid; margin: 0 0 14px; padding-left: 1.6em; text-indent: -1.6em; font-size: 16px; line-height: 1.5; color: var(--mute); }
+.srcs .s .u { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.cite { white-space: normal; opacity: .82; }
 .srcs .s b { color: inherit; } .srcs .s .id { font-weight: 800; color: var(--blue); margin-right: 8px; }
 .srcs .s:target { background: rgba(0, 112, 242, .12); border-radius: 8px; }
 .srcs h4 { font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); margin: 0 0 14px; break-after: avoid; }
@@ -276,7 +278,6 @@ canvas.backbone.faint { opacity: .5; }
 .hero-wrap .logo { align-self: flex-start; }
 .pres .srcs { columns: 3; column-gap: 34px; }
 .pres .srcs .s { font-size: 13.5px; margin-bottom: 7px; line-height: 1.38; }
-.pres .srcs .s .u { display: none; }
 .pres .srcs h4 { font-size: 13px; margin-bottom: 8px; }
 .pres .arch svg { max-height: 640px; }
 @media (max-width: 1400px) { #explore canvas.backbone { opacity: .32; } }
@@ -530,7 +531,7 @@ ul.pts li.arr { padding-left: 30px; color: var(--blue); font-weight: 600; }
 .slide.deep .h-sub { text-wrap: balance; }
 /* Quellenfolie: Links auch im Präsentationsmodus zeigen */
 .pres .srcs .s { font-size: 15px; margin-bottom: 9px; line-height: 1.35; }
-.pres .srcs .s .u { display: block; font-size: 12.5px; color: var(--blue); word-break: break-all; margin-top: 1px; }
+.pres .srcs .s .u { font-size: 12.5px; color: var(--blue); overflow-wrap: anywhere; }
 .pres .srcs h4 { font-size: 14px; margin: 4px 0 8px; }
 /* Intro-Video vor Folie 1 */
 #intro { display: none; position: fixed; inset: 0; z-index: 2147483000; background: #000; opacity: 1; transition: opacity .6s ease; }
@@ -630,7 +631,7 @@ ul.pts li.arr { padding-left: 30px; color: var(--blue); font-weight: 600; }
 @media (max-width: 640px) { #explore .ki-mark { font-size: 11px; letter-spacing: .03em; bottom: 14px; } }
 footer.site .ki-foot { flex-basis: 100%; color: var(--ice); opacity: .8; }
 /* Schmale Handys: lange deutsche Wörter trennen statt abschneiden, Überschriften mit der Breite skalieren */
-#explore .srcs .s .u { overflow-wrap: anywhere; word-break: break-all; }
+#explore .srcs .s .u { overflow-wrap: anywhere; }
 #explore .srcs .s { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   #explore h1, #explore h2, #explore h3, #explore .h-hero, #explore .h-chap, #explore .h-slide, #explore .h-sub, #explore .lead, #explore .body, #explore li, #explore .tile, #explore .sq { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
