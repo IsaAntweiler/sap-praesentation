@@ -10,8 +10,6 @@
   const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[(Q\d+)\]/g, (m, id) =>
     S[id] ? `<a class="ref" href="#src-${id}" title="${esc(S[id].author)}: ${esc(S[id].title)}">${S[id].n}</a>` : m);
   const de = (v, d = 0) => Number(v).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
-  const TAG = { F: ["f", "Fakt"], U: ["u", "Unternehmensangabe"], I: ["i", "Eigene Einschätzung"], M: ["m", "Modell"] };
-  const tag = (k) => (TAG[k] ? `<span class="tag ${TAG[k][0]}">${TAG[k][1]}</span>` : "");
   const step = (n) => (n ? ` data-step="${n}"` : "");
   const ICON = {
     cart: '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
@@ -24,7 +22,7 @@
   const LOGO = (h = 44) => `<svg class="logo" height="${h}" width="${Math.round(h*92/45)}" viewBox="0 0 92 45" role="img" aria-label="SAP"><defs><linearGradient id="lg${h}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00B8F1"/><stop offset=".22" stop-color="#06A5E5"/><stop offset=".8" stop-color="#1870C5"/><stop offset="1" stop-color="#1D61BC"/></linearGradient></defs><path d="M0 0h92L47 45H0Z" fill="url(#lg${h})"/><text x="7" y="32" font-family="Inter,Arial" font-weight="800" font-size="27" fill="#fff" letter-spacing="-.5">SAP</text></svg>`;
   const srcLine = (ids) => (ids && ids.length ? `<div class="src">Quellen: ${ids.map((id) => (S[id] ? `<a href="#src-${id}">[${S[id].n}] ${esc(S[id].short || S[id].author)}</a>` : id)).join(" · ")}</div>` : "");
   const head = (s) => `<div class="sl-head">${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ""}<h2 class="h-slide">${rich(s.title)}</h2>${s.lead ? `<p class="lead">${rich(s.lead)}</p>` : ""}</div>`;
-  const foot = (s) => `<div class="sl-foot">${srcLine(s.src)}<div>${(s.tags || []).map(tag).join(" ")}</div></div>`;
+  const foot = (s) => `<div class="sl-foot">${srcLine(s.src)}</div>`;
   const deep = (s) => (s.deep ? `<details class="deep-dive"><summary>${esc(s.deep.title || "Vertiefung")}</summary><div>${s.deep.html || (s.deep.pts ? `<ul class="pts">${s.deep.pts.map((p) => `<li>${rich(p)}</li>`).join("")}</ul>` : "")}</div></details>` : "");
 
   // ---------- Renderer je Folientyp: liefern {html, steps, init(el, ctx)} ----------
@@ -55,7 +53,7 @@
     const cols = s.cols || [];
     const html = `${head(s)}<div class="grid ${s.grid || "g2"}" style="align-items:start">${cols.map((c) => {
       const n = c.step ? ++st : 0;
-      return `<div class="${c.panel === false ? "" : "panel"}"${step(n)}>${c.tag ? `<div style="margin-bottom:14px">${tag(c.tag)}</div>` : ""}${c.h ? `<h3 class="h-sub" style="margin-bottom:18px">${rich(c.h)}</h3>` : ""}${c.p ? `<p class="body">${rich(c.p)}</p>` : ""}${c.pts ? `<ul class="pts">${c.pts.map((p) => `<li>${rich(p)}</li>`).join("")}</ul>` : ""}${c.quote ? `<p class="quote">${rich(c.quote)}</p>` : ""}${c.kpi ? `<div class="kpi"><div class="v tab">${esc(c.kpi.v)}<small>${esc(c.kpi.u || "")}</small></div><div class="l">${rich(c.kpi.l)}</div></div>` : ""}</div>`;
+      return `<div class="${c.panel === false ? "" : "panel"}"${step(n)}>${c.h ? `<h3 class="h-sub" style="margin-bottom:18px">${rich(c.h)}</h3>` : ""}${c.p ? `<p class="body">${rich(c.p)}</p>` : ""}${c.pts ? `<ul class="pts">${c.pts.map((p) => `<li>${rich(p)}</li>`).join("")}</ul>` : ""}${c.quote ? `<p class="quote">${rich(c.quote)}</p>` : ""}${c.kpi ? `<div class="kpi"><div class="v tab">${esc(c.kpi.v)}<small>${esc(c.kpi.u || "")}</small></div><div class="l">${rich(c.kpi.l)}</div></div>` : ""}</div>`;
     }).join("")}</div>${s.note ? `<p class="small" style="margin-top:28px">${rich(s.note)}</p>` : ""}${deep(s)}${foot(s)}`;
     return { html, steps: st };
   };
@@ -124,7 +122,7 @@
       const btns = [...el.querySelectorAll("[data-p]")], box = el.querySelector(".p4-detail");
       const show = (i) => {
         btns.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
-        if (i < 0) { box.innerHTML = `<div><h3 class="h-sub">${rich(s.intro.h)}</h3><p class="body" style="margin-top:14px">${rich(s.intro.p)}</p></div><div>${tag("M")}<p class="body" style="margin-top:14px;color:var(--mute)">${rich(s.intro.m)}</p></div>`; return; }
+        if (i < 0) { box.innerHTML = `<div><h3 class="h-sub">${rich(s.intro.h)}</h3><p class="body" style="margin-top:14px">${rich(s.intro.p)}</p></div><div><p class="body" style="color:var(--mute)">${rich(s.intro.m)}</p></div>`; return; }
         const p = s.ps[i];
         box.innerHTML = p.explain ? `<div><div class="eyebrow">${esc(p.name)}</div><h3 class="h-sub" style="margin:10px 0 18px">${rich(p.claim)}</h3><ul class="pts">${p.pts.map((x) => `<li>${rich(x)}</li>`).join("")}</ul></div><div><p class="body" style="color:var(--mute)">${rich(p.explain)}</p>${p.src ? `<div style="margin-top:18px">${srcLine(p.src)}</div>` : ""}</div>`
           : `<div class="p4-full"><div class="eyebrow">${esc(p.l)} · ${esc(p.name)} · ${rich(p.kern)}</div><ul class="p4-pts">${p.pts.map((x) => `<li>${rich(x)}</li>`).join("")}</ul></div>`;
@@ -208,7 +206,7 @@
   };
 
   R.models = (s) => ({
-    html: `${head(s)}<div class="grid g2" style="gap:36px">${s.blocks.map((b, i) => `<div class="panel"${step(i + 1)}><div style="margin-bottom:12px">${tag("M")} ${tag("I")}</div><h3 class="h-sub" style="margin-bottom:16px">${esc(b.h)}</h3>${b.table ? `<table class="cmp" style="font-size:18px"><thead><tr>${b.table.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : `<ul class="pts">${b.pts.map((p) => `<li>${rich(p)}</li>`).join("")}</ul>`}</div>`).join("")}</div>${s.note ? `<p class="small" style="margin-top:18px">${rich(s.note)}</p>` : ""}${deep(s)}${foot(s)}`,
+    html: `${head(s)}<div class="grid g2" style="gap:36px">${s.blocks.map((b, i) => `<div class="panel"${step(i + 1)}><h3 class="h-sub" style="margin-bottom:16px">${esc(b.h)}</h3>${b.table ? `<table class="cmp" style="font-size:18px"><thead><tr>${b.table.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : `<ul class="pts">${b.pts.map((p) => `<li>${rich(p)}</li>`).join("")}</ul>`}</div>`).join("")}</div>${s.note ? `<p class="small" style="margin-top:18px">${rich(s.note)}</p>` : ""}${deep(s)}${foot(s)}`,
     steps: s.blocks.length,
   });
 
@@ -229,7 +227,7 @@
   };
 
   R.kpiGrid = (s) => ({
-    html: `${head(s)}<div class="grid ${s.grid || "g4"}">${s.kpis.map((k, i) => `<div class="panel kpi"${step(s.stepKpis ? i + 1 : 0)}>${k.tag ? `<div style="margin-bottom:12px">${tag(k.tag)}</div>` : ""}<div class="v tab" data-count="${k.n ?? ""}" data-dec="${k.dec || 0}">${esc(k.v)}<small>${esc(k.u || "")}</small></div><div class="l">${rich(k.l)}</div>${k.d ? `<div class="d">${esc(k.d)}</div>` : ""}</div>`).join("")}</div>${s.stack ? stackBar(s.stack, s.stepKpis ? s.kpis.length + 1 : 0) : ""}${s.note ? `<p class="small" style="margin-top:24px">${rich(s.note)}</p>` : ""}${deep(s)}${foot(s)}`,
+    html: `${head(s)}<div class="grid ${s.grid || "g4"}">${s.kpis.map((k, i) => `<div class="panel kpi"${step(s.stepKpis ? i + 1 : 0)}><div class="v tab" data-count="${k.n ?? ""}" data-dec="${k.dec || 0}">${esc(k.v)}<small>${esc(k.u || "")}</small></div><div class="l">${rich(k.l)}</div>${k.d ? `<div class="d">${esc(k.d)}</div>` : ""}</div>`).join("")}</div>${s.stack ? stackBar(s.stack, s.stepKpis ? s.kpis.length + 1 : 0) : ""}${s.note ? `<p class="small" style="margin-top:24px">${rich(s.note)}</p>` : ""}${deep(s)}${foot(s)}`,
     steps: s.stepKpis ? s.kpis.length + (s.stack ? 1 : 0) : 0,
   });
 
@@ -265,7 +263,7 @@
   };
 
   R.customers = (s) => ({
-    html: `${head(s)}<div class="grid ${s.items.length === 2 ? "g2 cust2" : "g3"}" style="gap:44px">${s.items.map((it, i) => `<div${step(i + 1)}><div class="dots" aria-hidden="true">${Array.from({ length: 100 }, (_, k) => `<i class="${k < it.n ? "on" : ""}"></i>`).join("")}</div><div class="kpi" style="margin-top:22px"><div class="v tab">${esc(it.show)}</div><div class="l">${rich(it.l)}</div></div><div style="margin-top:10px">${tag(it.tag || "U")}</div></div>`).join("")}</div>${s.note ? `<p class="small" style="margin-top:24px">${rich(s.note)}</p>` : ""}${deep(s)}${foot(s)}`, steps: s.items.length,
+    html: `${head(s)}<div class="grid ${s.items.length === 2 ? "g2 cust2" : "g3"}" style="gap:44px">${s.items.map((it, i) => `<div${step(i + 1)}><div class="dots" aria-hidden="true">${Array.from({ length: 100 }, (_, k) => `<i class="${k < it.n ? "on" : ""}"></i>`).join("")}</div><div class="kpi" style="margin-top:22px"><div class="v tab">${esc(it.show)}</div><div class="l">${rich(it.l)}</div></div></div>`).join("")}</div>${s.note ? `<p class="small" style="margin-top:24px">${rich(s.note)}</p>` : ""}${deep(s)}${foot(s)}`, steps: s.items.length,
   });
 
   R.verdict = (s) => ({
@@ -396,7 +394,7 @@
 
   // SWOT im Vorlagen-Stil: großer blauer Titel links, vier blaue Felder rechts
   R.swot = (s) => ({
-    html: `<div class="swot"><div class="swot-l"><div class="eyebrow">${esc(s.eyebrow)}</div><h2 class="swot-t">SWOT-<br>Analyse</h2><p class="lead" style="margin-top:28px">${rich(s.lead)}</p><div style="margin-top:22px">${tag("M")} ${tag("I")}</div></div>
+    html: `<div class="swot"><div class="swot-l"><div class="eyebrow">${esc(s.eyebrow)}</div><h2 class="swot-t">SWOT-<br>Analyse</h2><p class="lead" style="margin-top:28px">${rich(s.lead)}</p></div>
       <div class="swot-g">${s.q.map((q, i) => `<div class="sq ${q.c || ""}"${step(i + 1)}><h3>${esc(q.h)}</h3><ul>${q.pts.map((p) => `<li>${rich(p)}</li>`).join("")}</ul></div>`).join("")}</div></div>${foot(s)}`,
     steps: 4,
   });
