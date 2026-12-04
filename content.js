@@ -158,7 +158,7 @@ window.SAP_CONTENT = {
       ],
       side: [
         { k: "Rechtsform", v: "**SE = Societas Europaea**, europäische Aktiengesellschaft mit Hauptsitz in Walldorf (Baden-Württemberg) [@gov]." },
-        { k: "Duales System", v: "Vorstand und Aufsichtsrat übernehmen getrennte Leitungs- und Kontrollfunktionen [@company]." },
+        { k: "Duales System", v: "Vorstand und Aufsichtsrat übernehmen getrennte Leitungs- und Kontrollfunktionen [@ezu]." },
       ],
       src: ["lead", "company", "q326_o", "gov", "ezu", "sup"], fig: true, tags: ["F"],
       notes: { kern: "Das duale System trennt Leitung (Vorstand) und Kontrolle (Aufsichtsrat).", erklaerung: "Von oben nach unten aufbauen: Hauptversammlung wählt, Aufsichtsrat berät und überwacht, Vorstand führt die Regionen.", fakten: "Aufsichtsrat 18 Mitglieder (9/9), Vorsitz Pekka Ala-Pietilä; Vorstand 6 Mitglieder, CEO Christian Klein.", uebergang: "Und wer arbeitet bei SAP?" } },
