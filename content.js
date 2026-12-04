@@ -98,13 +98,13 @@ window.SAP_CONTENT = {
           "**Cloud-Transformation & KI:** begleitete Cloud-Migration (RISE with SAP, GROW with SAP), Integration des KI-Assistenten Joule sowie autonomer KI-Agenten [@ib_m; @home]",
           "**Service & Enablement:** Schulungen und Zertifizierungen (SAP Learning) sowie Support- und Wartungsleistungen [@ib_m; @home]"] },
         { l: "P", name: "Price", kern: "Vom Kaufen zum Abo", pts: [
-          "**Strategischer Modellwechsel:** Transformation vom klassischen Lizenzgeschäft (On-Premise + Wartung) zu wiederkehrenden Cloud-Subscriptions (SaaS) [@ib_m; @home]",
-          "**Nutzungsbasierte Bepreisung:** verbrauchsorientierte Abrechnungsmodelle (z. B. einheitliche Messung des KI-Verbrauchs) zur skalierbaren Kostensteuerung [@ib_m; @home]",
+          "**Strategischer Modellwechsel:** Transformation vom klassischen Lizenzgeschäft (On-Premise + Wartung) zu wiederkehrenden Cloud-Subscriptions (SaaS) [@ib_m]",
+          "**Nutzungsbasierte Bepreisung:** verbrauchsorientierte Abrechnungsmodelle (z. B. einheitliche Messung des KI-Verbrauchs) zur skalierbaren Kostensteuerung [@ib_m]",
           "**Lösungspakete:** vereinfachte kommerzielle Konditionen durch gebündelte Gesamtpakete (inkl. KI & Migrationstools) für Mittelstand und Konzerne [@ib_m; @home]"] },
         { l: "P", name: "Place", kern: "Direkt, über Partner, in der Cloud", pts: [
           "**Direktvertrieb:** eigene Vertriebsorganisation für Großkunden sowie digitale Self-Service-Kanäle (Testversionen/Demos im SAP Store) [@ib_m; @home]",
-          "**Indirekter Vertrieb (SAP PartnerEdge):** globales Partner-Ökosystem für Beratung, Implementierung und Support (Fokus auf den Mittelstand) [@ib_m; @home]",
-          "**Cloud-Infrastruktur:** Betrieb über Public- und Private-Cloud-Umgebungen in Kooperation mit den Hyperscalern Microsoft Azure, AWS und Google Cloud [@ib_m; @home]"] },
+          "**Indirekter Vertrieb (SAP PartnerEdge):** globales Partner-Ökosystem für Beratung, Implementierung und Support (Fokus auf den Mittelstand) [@ib_m]",
+          "**Cloud-Infrastruktur:** Betrieb über Public- und Private-Cloud-Umgebungen in Kooperation mit den Hyperscalern Microsoft Azure, AWS und Google Cloud [@ib_m]"] },
         { l: "P", name: "Promotion", kern: "Vertrauen statt Werbespot", pts: [
           "**Eigene Leitmessen & Fachforen:** SAP Sapphire (Kunden-/Partnerkonferenz), SAP TechEd & SAP Connect (Entwickler-/Innovationsforen) sowie digitale Webinare [@ib_m; @home]",
           "**Analysten-PR & Gütesiegel:** Positionierung als „Leader“ in unabhängigen Marktanalysen (Gartner Magic Quadrant & The Forrester Wave) [@gartner; @forrester]",
