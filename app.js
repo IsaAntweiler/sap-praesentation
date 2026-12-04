@@ -28,8 +28,8 @@
     const parts = [];
     [...refs].sort((x, y) => byApa(x.s, y.s)).forEach((r) => {
       const last = parts[parts.length - 1];
-      if (last && last.author === r.s.author && !last.page && !r.page) last.yrs.push(r.s.yr);
-      else parts.push({ author: r.s.author, yrs: [r.s.yr], page: r.page });
+      if (last && last.author === (r.s.cite || r.s.author) && !last.page && !r.page) last.yrs.push(r.s.yr);
+      else parts.push({ author: r.s.cite || r.s.author, yrs: [r.s.yr], page: r.page });
     });
     const one = (p, sep) => `${esc(p.author)}${sep}${p.yrs.join(", ")}${p.page ? ", " + esc(p.page) : ""}`;
     return narrative ? parts.map((p) => one(p, " (") + ")").join("; ") : "(" + parts.map((p) => one(p, ", ")).join("; ") + ")";
@@ -51,12 +51,13 @@
   const icon = (k, s = 28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ""}</svg>`;
   const LOGO = (h = 44) => `<svg class="logo" height="${h}" width="${Math.round(h*92/45)}" viewBox="0 0 92 45" role="img" aria-label="SAP"><defs><linearGradient id="lg${h}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00B8F1"/><stop offset=".22" stop-color="#06A5E5"/><stop offset=".8" stop-color="#1870C5"/><stop offset="1" stop-color="#1D61BC"/></linearGradient></defs><path d="M0 0h92L47 45H0Z" fill="url(#lg${h})"/><text x="7" y="32" font-family="Inter,Arial" font-weight="800" font-size="27" fill="#fff" letter-spacing="-.5">SAP</text></svg>`;
   // Kurzbelege unten auf der Folie, wie „Quelle: …“ unter Abbildungen im Merkblatt: „Quellen: SAP (2026a, S. 25); SAP (2026b).“
-  const srcLine = (ids) => {
+  // Eigene Grafiken (fig: true) nach Merkblatt: „Quelle: Eigene Darstellung in Anlehnung an SAP (2026i, S. 44–47).“
+  const srcLine = (ids, fig) => {
     const r = (ids || []).map(parseRef).filter((x) => x.s);
-    return r.length ? `<div class="src">${r.length > 1 ? "Quellen" : "Quelle"}: ${cite(r, true)}.</div>` : "";
+    return r.length ? `<div class="src">${r.length > 1 ? "Quellen" : "Quelle"}: ${fig ? "Eigene Darstellung in Anlehnung an " : ""}${cite(r, true)}.</div>` : "";
   };
   const head = (s) => `<div class="sl-head">${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ""}<h2 class="h-slide">${rich(s.title)}</h2>${s.lead ? `<p class="lead">${rich(s.lead)}</p>` : ""}</div>`;
-  const foot = (s) => `<div class="sl-foot">${srcLine(s.src)}</div>`;
+  const foot = (s) => `<div class="sl-foot">${srcLine(s.src, s.fig)}</div>`;
   const deep = (s) => (s.deep ? `<details class="deep-dive"><summary>${esc(s.deep.title || "Vertiefung")}</summary><div>${s.deep.html || (s.deep.pts ? `<ul class="pts">${s.deep.pts.map((p) => `<li>${rich(p)}</li>`).join("")}</ul>` : "")}</div></details>` : "");
 
   // ---------- Renderer je Folientyp: liefern {html, steps, init(el, ctx)} ----------
@@ -310,7 +311,7 @@
     // Ein Verzeichnis, alphabetisch nach Autor; „o.D.“ vor datierten Quellen, dann Jahr und Buchstabe (APA 7).
     const list = Object.values(S).sort(byApa);
     return {
-      html: `${head(s)}<div class="srcs">${list.map((q) => `<p class="s" id="src-${q.id}">${esc(q.author)} (${q.yr}). ${q.kind === "news" ? esc(q.title) : `<i>${esc(q.title)}</i>`}. Abgerufen am ${esc(q.accessed)} von <a class="u" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.url)}</a>.</p>`).join("")}</div>${foot(s)}`, steps: 0,
+      html: `${head(s)}<div class="srcs">${list.map((q) => `<p class="s" id="src-${q.id}">${esc(q.author)} (${q.yr}). ${q.kind === "news" ? esc(q.title) : `<i>${esc(q.title)}</i>`}. ${q.kind === "book" ? `${esc(q.publisher)}.` : `Abgerufen am ${esc(q.accessed)} von <a class="u" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.url)}</a>.`}</p>`).join("")}</div>${foot(s)}`, steps: 0,
     };
   };
 
@@ -321,7 +322,7 @@
       <div class="keynote">
         <div class="screen"><canvas class="backbone" data-backbone="hero"></canvas>
           <div class="screen-txt">${LOGO(58)}<div class="eyebrow">${esc(s.eyebrow)}</div><h1 class="h-hero">${rich(s.title)}</h1><p class="lead">${rich(s.lead)}</p></div></div>
-        <div class="floor"><p class="h-sub q">${rich(s.question)}</p><div class="hero-kpis">${s.kpis.map((k) => `<div class="kpi"><div class="v tab" data-count="${k.v}" data-dec="${k.dec || 0}">${esc(k.show)}<small>${esc(k.unit)}</small></div><div class="l">${rich(k.label)}</div></div>`).join("")}</div>
+        <div class="floor"><p class="h-sub q">${rich(s.question)}</p><div class="hero-kpis">${s.kpis.map((k) => `<div class="kpi"><div class="v tab" data-count="${k.v}" data-dec="${k.dec || 0}">${esc(k.show)}<small>${esc(k.unit)}</small></div><div class="l">${rich(k.label)}</div></div>`).join("")}</div>${srcLine(s.src)}
           <div class="explore-only" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-act="start">Präsentation starten <kbd>P</kbd></button><a class="btn ghost" href="#k-gruendung">Lesen und entdecken</a></div></div>
       </div>`, steps: 0,
   });
