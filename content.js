@@ -237,7 +237,8 @@ window.SAP_CONTENT = {
 
     // ===================== 08 QUELLEN =====================
     { id: "sources", chap: "quellen", type: "sources", theme: "white", exploreOnly: false,
-      eyebrow: "08 · Quellenverzeichnis", title: "Quellen", src: [] },
+      eyebrow: "08 · Quellenverzeichnis", title: "Quellen", src: [],
+      note: "Hinweis zum Intro-Video: eigene Darstellung, erstellt mit KI (Claude, Anthropic); Ton synthetisch erzeugt." },
   ],
 
   // APA 7 nach TH Köln F04: Kurzbeleg SAP (2026a) wird aus Autor, Jahr und Titel berechnet (a, b, c …).

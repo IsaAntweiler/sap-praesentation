@@ -312,7 +312,7 @@
     // Ein Verzeichnis, alphabetisch nach Autor; „o.D.“ vor datierten Quellen, dann Jahr und Buchstabe (APA 7).
     const list = Object.values(S).sort(byApa);
     return {
-      html: `${head(s)}<div class="srcs">${list.map((q) => `<p class="s" id="src-${q.id}">${esc(q.author)} (${q.yr}). ${q.kind === "news" ? esc(q.title) : `<i>${esc(q.title)}</i>`}. ${q.kind === "book" ? `${esc(q.publisher)}.` : `Abgerufen am ${esc(q.accessed)} von <a class="u" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.url)}</a>.`}</p>`).join("")}</div>${foot(s)}`, steps: 0,
+      html: `${head(s)}<div class="srcs">${list.map((q) => `<p class="s" id="src-${q.id}">${esc(q.author)} (${q.yr}). ${q.kind === "news" ? esc(q.title) : `<i>${esc(q.title)}</i>`}. ${q.kind === "book" ? `${esc(q.publisher)}.` : `Abgerufen am ${esc(q.accessed)} von <a class="u" href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.url)}</a>.`}</p>`).join("")}</div>${s.note ? `<p class="small srcs-note">${rich(s.note)}</p>` : ""}${foot(s)}`, steps: 0,
     };
   };
 

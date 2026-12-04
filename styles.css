@@ -659,3 +659,4 @@ footer.site .ki-foot { flex-basis: 100%; color: var(--ice); opacity: .8; }
   #explore h1, #explore h2 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
 }
 @media (max-width: 1500px) { #explore .sl-foot { position: static; margin-top: 36px; } }
+.srcs-note { margin: 18px 0 0; font-style: italic; }
