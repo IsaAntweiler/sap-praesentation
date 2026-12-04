@@ -247,7 +247,7 @@ window.SAP_CONTENT = {
     // Kartendaten der Weltkarte (Folie 16)
     { id: "ne", author: "Natural Earth", year: "o.D.", kind: "web", title: "1:50m Physical Vectors – Land", url: "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/", accessed: "04.12.2026" },
     // Urteil: Klimaziel 2030
-    { id: "sust", author: "SAP", year: "o.D.", kind: "web", title: "Unser Ansatz für Nachhaltigkeit", url: "https://www.sap.com/germany/products/sustainability/our-approach.html", accessed: "04.12.2026" },
+    { id: "sust", author: "SAP", year: "o.D.", kind: "web", title: "Nachhaltigkeitsmanagement", url: "https://www.sap.com/germany/products/sustainability/our-approach.html", accessed: "30.11.2026" },
     // Gründung und Geschichte · abgerufen am 14.11.2026
     { id: "hist", author: "SAP", year: "o.D.", kind: "web", title: "Geschichte der SAP", url: "https://www.sap.com/germany/about/company/history.html", accessed: "14.11.2026" },
     { id: "h7280", author: "SAP", year: "o.D.", kind: "web", title: "Geschichte 1972–1980", url: "https://www.sap.com/germany/about/company/history/1972-1980.html", accessed: "14.11.2026" },
