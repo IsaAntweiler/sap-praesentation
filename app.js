@@ -38,6 +38,7 @@
   // Textauszeichnung: **fett**, Belege wie oben
   const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\s?\[(@[^\]]+)\]/g, (m, x) => { const r = refsOf(x); return r.length ? ` <span class="cite">${cite(r)}</span>` : m; })
+    .replace(/\s?\[=([^\]]+)\]/g, ' <span class="cite">($1)</span>')
     .replace(/\{(@[^}]+)\}/g, (m, x) => { const r = refsOf(x); return r.length ? cite(r, true) : m; });
   const de = (v, d = 0) => Number(v).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
   const step = (n) => (n ? ` data-step="${n}"` : "");
